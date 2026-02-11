@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CatValentine 😺💘</title>
+  <style>
+    :root{
+      --pink:#ff4d7d;
+      --pink2:#ff7aa2;
+      --bg1:#ffe6ef;
+      --bg2:#ffffff;
+      --ink:#1e1e1e;
+      --muted:#666;
+      --card:#ffffff;
+      --shadow: 0 18px 55px rgba(0,0,0,.12);
+      --radius: 26px;
+      --stroke:#f0d3dd;
+      --soft:#fff7fa;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(circle at top, var(--bg1) 0%, var(--bg2) 60%);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      color:var(--ink);
+      overflow:hidden;
+    }
+    .paws{
+      position:fixed; inset:-30px;
+      pointer-events:none;
+      opacity:.16;
+      background:
+        radial-gradient(circle at 10% 12%, var(--pink) 0 3px, transparent 4px),
+        radial-gradient(circle at 14% 15%, var(--pink) 0 6px, transparent 7px),
+        radial-gradient(circle at 18% 12%, var(--pink) 0 6px, transparent 7px),
+        radial-gradient(circle at 14% 8%,  var(--pink) 0 6px, transparent 7px),
+
+        radial-gradient(circle at 86% 22%, var(--pink2) 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 25%, var(--pink2) 0 6px, transparent 7px),
+        radial-gradient(circle at 94% 22%, var(--pink2) 0 6px, transparent 7px),
+        radial-gradient(circle at 90% 18%, var(--pink2) 0 6px, transparent 7px),
+
+        radial-gradient(circle at 18% 78%, #ff9bb8 0 3px, transparent 4px),
+        radial-gradient(circle at 22% 81%, #ff9bb8 0 6px, transparent 7px),
+        radial-gradient(circle at 26% 78%, #ff9bb8 0 6px, transparent 7px),
+        radial-gradient(circle at 22% 74%, #ff9bb8 0 6px, transparent 7px);
+      filter: blur(.2px);
+    }
+    .card{
+      width:min(920px, 100%);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    header{
+      padding:22px 22px;
+      background: linear-gradient(90deg, var(--pink), var(--pink2));
+      color:#fff;
+      position:relative;
+    }
+    header h1{ margin:0; font-size:20px; letter-spacing:.2px; }
+    header p{ margin:6px 0 0; opacity:.95; font-size:13px; max-width: 64ch; }
+    .topbar{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
+      margin-top:12px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.22);
+      border:1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(6px);
+      font-weight:900;
+      font-size:12px;
+    }
+    .pill button{
+      border:0; cursor:pointer;
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:950;
+      color:#222;
+      background:#fff;
+    }
+    .pill button.primary{
+      color:#fff;
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.25);
+    }
+    .pill input[type="range"]{ width:120px; }
+    .eq{
+      display:flex; gap:3px; align-items:flex-end;
+      height:18px;
+      padding:3px 4px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.16);
+      overflow:hidden;
+    }
+    .bar{ width:4px; background:#fff; opacity:.85; border-radius:999px; height:6px; }
+    .eq.playing .bar{ animation: bounce 700ms ease-in-out infinite; }
+    .eq.playing .bar:nth-child(2){ animation-delay:80ms; }
+    .eq.playing .bar:nth-child(3){ animation-delay:160ms; }
+    .eq.playing .bar:nth-child(4){ animation-delay:240ms; }
+    .eq.playing .bar:nth-child(5){ animation-delay:320ms; }
+    @keyframes bounce{
+      0%,100%{ height:6px; }
+      50%{ height:18px; }
+    }
+
+    .content{
+      padding:18px 22px 22px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 760px){
+      .content{ grid-template-columns: 1fr; }
+      .pill input[type="range"]{ width:100px; }
+    }
+    .panel{
+      border:1px solid #f0e0e6;
+      border-radius:22px;
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    /* IZQ: gato */
+    .left{
+      background: radial-gradient(circle at 30% 0%, #fff 0%, #ffe9f1 55%, #fff 100%);
+      border:1px solid #f2d6df;
+    }
+    .miniHearts{
+      position:absolute; inset:0; pointer-events:none; opacity:.22;
+      background:
+        radial-gradient(circle at 16% 18%, var(--pink) 0 7px, transparent 8px),
+        radial-gradient(circle at 24% 34%, var(--pink2) 0 6px, transparent 7px),
+        radial-gradient(circle at 76% 22%, #ff9bb8 0 7px, transparent 8px),
+        radial-gradient(circle at 86% 38%, var(--pink2) 0 6px, transparent 7px);
+      filter: blur(.2px);
+    }
+    .catWrap{ display:grid; place-items:center; padding: 10px 0 0; min-height: 280px; position:relative; }
+    .cat{
+      width: 210px; height: 190px; position: relative;
+      transform: translateY(6px);
+      animation: float 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 14px 18px rgba(255,77,125,.18));
+    }
+    @keyframes float{ 0%,100%{ transform: translateY(6px); } 50%{ transform: translateY(-6px); } }
+    .cat.dance{ animation: dance 650ms ease-in-out infinite; }
+    @keyframes dance{
+      0%,100%{ transform: translateY(0) rotate(-2deg); }
+      50%{ transform: translateY(-8px) rotate(2deg); }
+    }
+    .head{
+      width: 165px; height: 132px; background: #ffd7a8;
+      border-radius: 78px 78px 64px 64px;
+      position:absolute; left:22px; top:18px;
+      border: 3px solid rgba(0,0,0,.05);
+    }
+    .ear{
+      width: 50px; height: 60px; background:#ffd7a8;
+      position:absolute; top:-24px;
+      border-radius: 10px 50px 10px 50px;
+      transform: rotate(8deg);
+      border: 3px solid rgba(0,0,0,.05);
+    }
+    .ear.left{ left:14px; }
+    .ear.right{ right:14px; transform: rotate(-8deg) scaleX(-1); }
+    .ear::after{
+      content:""; position:absolute; inset:10px 10px 14px 10px;
+      background:#ffb7c9; border-radius: 10px 50px 10px 50px; opacity:.85;
+    }
+    .eye{
+      width: 18px; height: 24px; background:#2b2b2b; border-radius: 999px;
+      position:absolute; top:56px; animation: blink 4.2s infinite;
+    }
+    @keyframes blink{ 0%, 92%, 100%{ transform: scaleY(1); } 95%{ transform: scaleY(.12); } }
+    .eye.left{ left:50px; }
+    .eye.right{ right:50px; }
+    .shine{ width:6px; height:6px; background:#fff; border-radius:50%; position:absolute; top:5px; left:4px; opacity:.9; }
+    .nose{
+      width: 14px; height: 10px; background:#ff6b9a; border-radius: 0 0 8px 8px;
+      position:absolute; top:84px; left:50%; transform: translateX(-50%);
+    }
+    .mouth{ position:absolute; top:94px; left:50%; transform: translateX(-50%); width: 34px; height: 16px; }
+    .mouth::before, .mouth::after{
+      content:""; position:absolute; top:0; width: 16px; height: 14px;
+      border: 2px solid #e25a86; border-top:0; border-left:0; border-radius: 0 0 18px 0; opacity:.9;
+    }
+    .mouth::before{ left:0; transform: rotate(12deg); }
+    .mouth::after{ right:0; transform: scaleX(-1) rotate(12deg); }
+    .whisk{
+      position:absolute; top:86px; width: 54px; height: 2px;
+      background: rgba(0,0,0,.18); border-radius: 999px;
+    }
+    .whisk.l1{ left:8px; transform: rotate(10deg); }
+    .whisk.l2{ left:6px; top:94px; }
+    .whisk.l3{ left:8px; top:102px; transform: rotate(-10deg); }
+    .whisk.r1{ right:8px; transform: rotate(-10deg); }
+    .whisk.r2{ right:6px; top:94px; }
+    .whisk.r3{ right:8px; top:102px; transform: rotate(10deg); }
+    .cheek{
+      width: 20px; height: 11px; background: #ff9bb8; border-radius: 999px;
+      position:absolute; top:90px; opacity:.45;
+    }
+    .cheek.left{ left:26px; }
+    .cheek.right{ right:26px; }
+    .paw{
+      width: 58px; height: 48px; background:#ffd7a8; border-radius: 18px;
+      position:absolute; bottom:0; border: 3px solid rgba(0,0,0,.05);
+      animation: paw 1.2s ease-in-out infinite;
+    }
+    @keyframes paw{ 0%,100%{ transform: rotate(2deg); } 50%{ transform: rotate(-6deg); } }
+    .paw.left{ left:24px; }
+    .paw.right{ right:24px; animation-delay:.2s; }
+    .paw::after{
+      content:""; position:absolute; left:50%; top:50%; transform: translate(-50%,-30%);
+      width: 28px; height: 19px; background:#ffb7c9; border-radius: 999px; opacity:.8;
+    }
+    .caption{
+      text-align:center; margin-top:10px; font-weight:950; color:#a4002f;
+      background:#ffe1ea; display:inline-block; padding:8px 12px; border-radius:999px; font-size:12px;
+    }
+
+    /* Derecho: form/game */
+    .title2{ margin:0; font-size:22px; letter-spacing:.2px; line-height:1.15; }
+    .sub2{ margin:10px 0 0; color:var(--muted); font-size:13px; }
+    .formGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    @media (max-width: 520px){ .formGrid{ grid-template-columns: 1fr; } }
+    label{ font-size:12px; font-weight:950; color:#333; display:block; margin-bottom:6px; }
+    input{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid #ececec;
+      outline:none;
+      font-size:14px;
+      background:#fff;
+    }
+    input:focus{ border-color:var(--pink2); box-shadow: 0 0 0 4px rgba(255,122,162,.18); }
+
+    .rowBtns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn{
+      border:0;
+      border-radius:16px;
+      padding:12px 16px;
+      font-weight:950;
+      cursor:pointer;
+      font-size:14px;
+      transition: transform .06s ease, box-shadow .18s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .primary{
+      background: var(--pink);
+      color:#fff;
+      box-shadow: 0 10px 18px rgba(255,77,125,.28);
+    }
+    .ghost{ background:#f1f1f1; color:#222; }
+
+    .out{
+      margin-top:14px;
+      background:var(--soft);
+      border:1px dashed #ff9bb8;
+      border-radius:18px;
+      padding:14px;
+      display:grid; gap:10px;
+    }
+    .linkBox{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono";
+      font-size:12px;
+      padding:10px 12px;
+      background:#fff;
+      border:1px solid var(--stroke);
+      border-radius:14px;
+      overflow:auto;
+      word-break: break-all;
+    }
+    .tiny{ font-size:12px; color:#7a1b3a; }
+
+    /* Game */
+    .arena{
+      margin-top:16px;
+      background: var(--soft);
+      border:1px dashed #ff9bb8;
+      border-radius:20px;
+      height: 248px;
+      position:relative;
+      overflow:hidden;
+      padding:12px;
+    }
+    .speech{
+      position:absolute; left: 12px; top: 12px; right: 12px;
+      background:#fff; border:1px solid var(--stroke);
+      border-radius:18px; padding:12px 12px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.04);
+      font-size:14px;
+    }
+    .speech strong{ color:#a4002f; }
+    .yesBtn{
+      position:absolute; left:16px; bottom:16px;
+      font-size:16px;
+    }
+    .noBtn{
+      position:absolute; right:16px; bottom:16px;
+      font-size:16px;
+      background:#f1f1f1; color:#222;
+    }
+    .chips{
+      margin-top:10px;
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      font-size:12px; color:#7a1b3a;
+    }
+    .chip{ background:#ffe1ea; padding:6px 10px; border-radius:999px; font-weight:950; }
+
+    .success{
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 30% 0%, #fff 0%, #ffe6ef 55%, #fff 100%);
+      display:none; place-items:center;
+      padding:22px; text-align:center;
+    }
+    .success.show{ display:grid; }
+    .big{ font-size:34px; margin:0 0 10px; }
+    .small{ margin:0; color:#444; font-size:15px; }
+
+    .confetti{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      animation: fall 1.8s linear forwards;
+      opacity:.95;
+      filter: drop-shadow(0 8px 10px rgba(255,77,125,.18));
+    }
+    @keyframes fall{
+      0%{ transform: translateY(-30px) rotate(0deg); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translateY(360px) rotate(220deg); opacity:0; }
+    }
+
+    .hidden{ display:none !important; }
+
+    /* mini progreso música */
+    .progress{
+      display:flex; align-items:center; gap:10px;
+      margin-top:10px;
+      padding:10px 10px;
+      border-radius:18px;
+      border:1px solid #f0e0e6;
+      background:#fff;
+    }
+    .track{
+      flex:1;
+      height:10px;
+      border-radius:999px;
+      background:#f3f3f3;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+    }
+    .fill{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--pink), var(--pink2));
+      border-radius:999px;
+    }
+    .time{
+      font-size:12px; font-weight:900; color:#7a1b3a;
+      min-width:72px; text-align:right;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="paws" aria-hidden="true"></div>
+
+  <main class="card">
+    <header>
+      <h1>CatValentine 😺💘</h1>
+      <p id="headerText">Crea tu link con nombres y envíalo. Cuando lo abran, aparece el jueguito del gatito 🐾</p>
+
+      <div class="topbar">
+        <div class="pill" title="La música se activa con un toque (por reglas del celular).">
+          <div class="eq" id="eq" aria-hidden="true">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <span id="nowPlaying">🎶 música de gato</span>
+        </div>
+
+        <div class="pill">
+          <button id="playBtn" class="primary">▶️</button>
+          <button id="muteBtn">🔊</button>
+          <input id="vol" type="range" min="0" max="100" value="45" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Audio de fondo (tu mp3) -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="juncala-cute-cat-meow-song-429568.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="content">
+      <!-- IZQUIERDA: GATITO -->
+      <div class="panel left">
+        <div class="miniHearts" aria-hidden="true"></div>
+        <div class="catWrap">
+          <div class="cat" id="cat" aria-hidden="true">
+            <div class="head">
+              <div class="ear left"></div>
+              <div class="ear right"></div>
+              <div class="eye left"><div class="shine"></div></div>
+              <div class="eye right"><div class="shine"></div></div>
+              <div class="cheek left"></div>
+              <div class="cheek right"></div>
+              <div class="whisk l1"></div><div class="whisk l2"></div><div class="whisk l3"></div>
+              <div class="whisk r1"></div><div class="whisk r2"></div><div class="whisk r3"></div>
+              <div class="nose"></div>
+              <div class="mouth"></div>
+            </div>
+            <div class="paw left"></div>
+            <div class="paw right"></div>
+          </div>
+          <div class="caption" id="caption">Modo ternura: ACTIVADO 🐾</div>
+        </div>
+      </div>
+
+      <!-- DERECHA -->
+      <div class="panel">
+        <!-- FORM -->
+        <div id="builder">
+          <h2 class="title2">Primero… nombres 😽</h2>
+          <p class="sub2">Se arma un link personalizado. (Después es juego Sí/No con música de fondo)</p>
+
+          <div class="formGrid">
+            <div>
+              <label for="from">Tu nombre</label>
+              <input id="from" maxlength="40" placeholder="Ej: Juan" />
+            </div>
+            <div>
+              <label for="to">Su nombre</label>
+              <input id="to" maxlength="40" placeholder="Ej: Vale" />
+            </div>
+          </div>
+
+          <div class="rowBtns">
+            <button class="btn primary" id="genBtn">Generar link 🔗</button>
+            <button class="btn ghost" id="clearBtn">Limpiar</button>
+          </div>
+
+          <div class="out hidden" id="out">
+            <div class="tiny"><strong>Tu link:</strong></div>
+            <div class="linkBox" id="linkBox"></div>
+            <div class="rowBtns" style="margin-top:10px;">
+              <button class="btn primary" id="copyBtn">Copiar ✅</button>
+              <button class="btn ghost" id="openBtn">Abrir 👀</button>
+            </div>
+            <div class="tiny">Tip: si lo subes a GitHub Pages/Netlify, el link será “real” para cualquiera.</div>
+          </div>
+
+          <div class="progress" style="margin-top:14px;">
+            <div style="font-weight:950; color:#7a1b3a;">🎵</div>
+            <div class="track" id="track" title="Toca para adelantar">
+              <div class="fill" id="fill"></div>
+            </div>
+            <div class="time" id="time">0:00</div>
+          </div>
+
+          <p class="sub2" style="margin-top:10px;">
+            Tip: toca ▶️ para activar música (en celular siempre pide un toque).
+          </p>
+        </div>
+
+        <!-- GAME -->
+        <div id="game" class="hidden">
+          <h2 class="title2" id="q"></h2>
+          <p class="sub2" id="sub"></p>
+
+          <div class="arena" id="arena">
+            <div class="speech" id="speech">
+              <strong>Tip:</strong> intenta decir que no… si puedes 😼
+            </div>
+
+            <button class="btn primary yesBtn" id="yesBtn">Sí 💘</button>
+            <button class="btn noBtn" id="noBtn">No 🙈</button>
+
+            <div class="success" id="success">
+              <div class="confetti" id="confetti"></div>
+              <div>
+                <p class="big" id="bigText">YAAAAA 😺💖</p>
+                <p class="small" id="smallText"></p>
+                <div class="rowBtns" style="justify-content:center; margin-top:14px;">
+                  <button class="btn ghost" id="againBtn">Repetir 🐱</button>
+                  <button class="btn primary" id="shareBtn">Copiar link 🔗</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chips">
+            <span class="chip" id="triesChip">Intentos de “No”: 0</span>
+            <span class="chip" id="moodChip">Estado del gato: 😺</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== Helpers URL =====
+    const $ = (id) => document.getElementById(id);
+
+    function sanitize(s){
+      return (s ?? "").toString().trim().replace(/\s+/g, " ").slice(0, 60);
+    }
+    function setQS(obj){
+      const u = new URL(location.href);
+      for (const [k,v] of Object.entries(obj)){
+        if(v) u.searchParams.set(k, v);
+        else u.searchParams.delete(k);
+      }
+      history.replaceState(null, "", u.toString());
+      return u.toString();
+    }
+    function getQS(){
+      const p = new URLSearchParams(location.search);
+      return { from: p.get("from") || "", to: p.get("to") || "" };
+    }
+
+    // ===== Audio BGM =====
+    const bg = $("bgMusic");
+    const playBtn = $("playBtn");
+    const muteBtn = $("muteBtn");
+    const vol = $("vol");
+    const eq = $("eq");
+    const nowPlaying = $("nowPlaying");
+    const track = $("track");
+    const fill = $("fill");
+    const timeEl = $("time");
+
+    // Estado
+    let bgReady = false;
+    let playing = false;
+
+    // Persistencia simple
+    const saved = JSON.parse(localStorage.getItem("catval_audio") || "{}");
+    const initVol = typeof saved.vol === "number" ? saved.vol : 0.45;
+    const initMute = !!saved.mute;
+
+    bg.volume = initVol;
+    bg.muted = initMute;
+    vol.value = Math.round(initVol * 100);
+    muteBtn.textContent = bg.muted ? "🔇" : "🔊";
+
+    function fmtTime(s){
+      if(!isFinite(s)) return "0:00";
+      const m = Math.floor(s/60);
+      const r = Math.floor(s%60);
+      return `${m}:${String(r).padStart(2,"0")}`;
+    }
+
+    function setEq(on){
+      eq.classList.toggle("playing", on);
+    }
+
+    async function tryPlay(){
+      try{
+        await bg.play();
+        playing = true;
+        setEq(true);
+        playBtn.textContent = "⏸️";
+        nowPlaying.textContent = "🎶 sonando… (miau!)";
+        bgReady = true;
+      }catch(e){
+        // En móvil, si no hubo gesto, no dejará reproducir
+        nowPlaying.textContent = "🎶 toca ▶️ para activar";
+      }
+    }
+
+    function pause(){
+      bg.pause();
+      playing = false;
+      setEq(false);
+      playBtn.textContent = "▶️";
+      nowPlaying.textContent = "🎶 en pausa";
+    }
+
+    playBtn.addEventListener("click", ()=>{
+      // primer gesto habilita audio en móviles
+      if(playing) pause();
+      else tryPlay();
+    });
+
+    muteBtn.addEventListener("click", ()=>{
+      bg.muted = !bg.muted;
+      muteBtn.textContent = bg.muted ? "🔇" : "🔊";
+      localStorage.setItem("catval_audio", JSON.stringify({vol:bg.volume, mute:bg.muted}));
+    });
+
+    vol.addEventListener("input", ()=>{
+      bg.volume = Math.max(0, Math.min(1, Number(vol.value)/100));
+      localStorage.setItem("catval_audio", JSON.stringify({vol:bg.volume, mute:bg.muted}));
+      if(bg.volume === 0 && !bg.muted){
+        // si baja a 0, solo cambia el ícono visual
+        muteBtn.textContent = "🔊";
+      }
+    });
+
+    bg.addEventListener("timeupdate", ()=>{
+      const p = bg.duration ? (bg.currentTime / bg.duration) : 0;
+      fill.style.width = (p*100).toFixed(2) + "%";
+      timeEl.textContent = fmtTime(bg.currentTime);
+    });
+
+    track.addEventListener("click", (e)=>{
+      if(!bg.duration) return;
+      const r = track.getBoundingClientRect();
+      const x = Math.min(Math.max(0, e.clientX - r.left), r.width);
+      bg.currentTime = (x / r.width) * bg.duration;
+    });
+
+    // Si el audio termina (por si loop falla)
+    bg.addEventListener("ended", ()=> { if(!bg.loop) tryPlay(); });
+
+    // ===== Form / Game =====
+    const builder = $("builder");
+    const game = $("game");
+    const out = $("out");
+    const linkBox = $("linkBox");
+
+    function showBuilder(){
+      builder.classList.remove("hidden");
+      game.classList.add("hidden");
+      $("headerText").textContent = "Crea tu link con nombres y envíalo. Cuando lo abran, aparece el jueguito del gatito 🐾";
+      $("caption").textContent = "Modo ternura: ACTIVADO 🐾";
+      $("cat").classList.remove("dance");
+    }
+    function showGame(){
+      builder.classList.add("hidden");
+      game.classList.remove("hidden");
+      $("headerText").textContent = "Jueguito: el “No” se escapa 😼. Si aprietas “Sí”, hay final tierno + música 💘";
+      $("caption").textContent = "Gatito listo para conquistar 😽";
+    }
+
+    $("genBtn").addEventListener("click", ()=>{
+      const from = sanitize($("from").value);
+      const to = sanitize($("to").value);
+      if(!from || !to){
+        alert("Pon tu nombre y el de la otra persona 😺");
+        return;
+      }
+      const url = setQS({ from: encodeURIComponent(from), to: encodeURIComponent(to) });
+      out.classList.remove("hidden");
+      linkBox.textContent = url;
+      // micro interacción: maullido
+      meow();
+    });
+
+    $("clearBtn").addEventListener("click", ()=>{
+      $("from").value = "";
+      $("to").value = "";
+      out.classList.add("hidden");
+      setQS({from:"",to:""});
+      showBuilder();
+    });
+
+    $("copyBtn").addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(linkBox.textContent);
+        $("copyBtn").textContent = "¡Copiado! ✅";
+        setTimeout(()=> $("copyBtn").textContent = "Copiar ✅", 1600);
+      }catch(e){
+        $("copyBtn").textContent = "No pude copiar 😿";
+        setTimeout(()=> $("copyBtn").textContent = "Copiar ✅", 1600);
+      }
+    });
+
+    $("openBtn").addEventListener("click", ()=>{
+      location.href = linkBox.textContent;
+    });
+
+    // ===== Juego Sí/No =====
+    let tries = 0;
+    const arena = $("arena");
+    const noBtn = $("noBtn");
+    const yesBtn = $("yesBtn");
+    const triesChip = $("triesChip");
+    const moodChip = $("moodChip");
+    const speech = $("speech");
+    const success = $("success");
+    const confetti = $("confetti");
+
+    const noLines = [
+      "¿Seguro? 🥺",
+      "El gatito se puso triste… un poquito 😿",
+      "No acepto ese “No” 😼",
+      "Esa opción está en mantenimiento 🛠️🐱",
+      "Me resbalo como gato: *swoosh* 😺💨",
+      "Si dices que no, igual te quiero… pero di que sí 😽",
+      "Error 404: No encontrado (tu “No”) 🐾",
+      "A la primera no, a la segunda… tampoco 😸",
+      "Te dejo pensarlo: 0.1 segundos 😹",
+    ];
+
+    function setMood(){
+      if (tries === 0) moodChip.textContent = "Estado del gato: 😺";
+      else if (tries <= 2) moodChip.textContent = "Estado del gato: 😿";
+      else if (tries <= 4) moodChip.textContent = "Estado del gato: 😼";
+      else moodChip.textContent = "Estado del gato: 😹";
+    }
+    function updateTries(){
+      triesChip.textContent = `Intentos de “No”: ${tries}`;
+      setMood();
+    }
+
+    function moveNoButton(){
+      const pad = 16;
+      const rect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = rect.width - btnRect.width - pad;
+      const maxY = rect.height - btnRect.height - pad;
+
+      const x = pad + Math.random() * Math.max(0, maxX);
+      const y = pad + Math.random() * Math.max(0, maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.right = "auto";
+      noBtn.style.bottom = "auto";
+    }
+    function placeNoInitial(){
+      noBtn.style.right = "16px";
+      noBtn.style.bottom = "16px";
+      noBtn.style.left = "auto";
+      noBtn.style.top = "auto";
+    }
+    placeNoInitial();
+
+    ["mouseenter","pointerenter","touchstart","pointerdown","mouseover"].forEach(ev=>{
+      noBtn.addEventListener(ev, (e)=>{
+        e.preventDefault();
+        tries++;
+        updateTries();
+        speech.innerHTML = `<strong>Gatito dice:</strong> ${noLines[tries % noLines.length]}`;
+        meow();
+        moveNoButton();
+      }, {passive:false});
+    });
+
+    function spawnHearts(n=24){
+      confetti.innerHTML = "";
+      const emojis = ["💖","💘","💗","💞","🐾","😺"];
+      for(let i=0;i<n;i++){
+        const s = document.createElement("div");
+        s.className = "heart";
+        s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        s.style.left = (Math.random()*100) + "%";
+        s.style.top = (-20 - Math.random()*60) + "px";
+        s.style.fontSize = (14 + Math.random()*16) + "px";
+        s.style.animationDuration = (1.4 + Math.random()*1.2) + "s";
+        confetti.appendChild(s);
+      }
+    }
+
+    yesBtn.addEventListener("click", async ()=>{
+      // Si aún no suena, intentamos iniciar música con este gesto
+      if(!playing) await tryPlay();
+
+      // Sube un poquito el volumen para el final (sin romper preferencias)
+      const prevVol = bg.volume;
+      bg.volume = Math.min(1, Math.max(prevVol, 0.55));
+      vol.value = Math.round(bg.volume * 100);
+      localStorage.setItem("catval_audio", JSON.stringify({vol:bg.volume, mute:bg.muted}));
+
+      spawnHearts(28);
+      success.classList.add("show");
+      $("cat").classList.add("dance");
+      meowMelody();
+    });
+
+    $("againBtn").addEventListener("click", ()=>{
+      success.classList.remove("show");
+      tries = 0;
+      updateTries();
+      speech.innerHTML = `<strong>Tip:</strong> intenta decir que no… si puedes 😼`;
+      placeNoInitial();
+      $("cat").classList.remove("dance");
+    });
+
+    $("shareBtn").addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(location.href);
+        $("shareBtn").textContent = "¡Copiado! ✅";
+        setTimeout(()=> $("shareBtn").textContent = "Copiar link 🔗", 1600);
+      }catch(e){
+        $("shareBtn").textContent = "No pude copiar 😿";
+        setTimeout(()=> $("shareBtn").textContent = "Copiar link 🔗", 1600);
+      }
+    });
+
+    // ===== Soniditos extra (WebAudio) =====
+    let audioCtx = null;
+    function ensureAudio(){
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    function playMeowNote(startTime, freq, duration, sweepTo){
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "triangle";
+      const t0 = startTime;
+      const t1 = startTime + duration;
+      o.frequency.setValueAtTime(freq, t0);
+      if (sweepTo) o.frequency.exponentialRampToValueAtTime(sweepTo, t1);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.20, t0 + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t1);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t0); o.stop(t1);
+    }
+    function meow(){
+      ensureAudio();
+      audioCtx.resume?.();
+      const now = audioCtx.currentTime + 0.02;
+      playMeowNote(now, 520, 0.16, 760);
+      playMeowNote(now + 0.14, 660, 0.18, 420);
+    }
+    function meowMelody(){
+      ensureAudio();
+      audioCtx.resume?.();
+      const base = audioCtx.currentTime + 0.02;
+      playMeowNote(base, 520, 0.18, 760);
+      playMeowNote(base + 0.16, 680, 0.20, 420);
+      playMeowNote(base + 0.52, 580, 0.16, 820);
+      playMeowNote(base + 0.66, 720, 0.20, 460);
+      playMeowNote(base + 1.02, 660, 0.20, 920);
+      playMeowNote(base + 1.22, 780, 0.24, 520);
+    }
+
+    // ===== Texto con nombres =====
+    function setGameText(from, to){
+      const a = from || "yo";
+      const b = to || "tú";
+      $("q").textContent = `${b}… 😽💗 ¿me dejas ser tu Valentine?`;
+      $("sub").textContent = `— De ${a}: prometo ronroneos, cariñitos y ser tu lugar favorito 🐾`;
+      $("bigText").textContent = `YAAAAA 😺💖 ¡${b} dijo que sí!`;
+      $("smallText").textContent = `Final oficial: ${a} + ${b} = dupla gatuna 😽🎶`;
+    }
+
+    // ===== Init =====
+    (function init(){
+      const q = getQS();
+      const from = q.from ? decodeURIComponent(q.from) : "";
+      const to = q.to ? decodeURIComponent(q.to) : "";
+
+      if(from && to){
+        showGame();
+        setGameText(from, to);
+      }else{
+        showBuilder();
+      }
+      updateTries();
+
+      // si el usuario tenía "sonando" antes, no lo auto-playeamos (celular lo bloquea),
+      // pero dejamos el estado listo.
+      nowPlaying.textContent = "🎶 toca ▶️ para activar";
+    })();
+  </script>
+</body>
+</html>
